@@ -27,7 +27,6 @@ export default function Home() {
         <div className="floating-note"><span><Check size={16} /></span>Less second-guessing.<br /><strong>More getting there.</strong></div>
       </div>
     </section>
-    <section className="corridor-strip"><div className="page-shell corridor-inner"><div><span className="eyebrow">OUR FIRST FIELD GUIDE</span><h2>One route. A clearer journey.</h2></div><div className="corridor-line"><span><i />Fort Washington</span><div className="track"><span className="route-pill">94</span></div><span><i />Chestnut Hill</span></div></div></section>
     <section className="page-shell how-section"><div className="section-intro"><span className="eyebrow">SMALL DETAILS. BIG DIFFERENCE.</span><h2>The last few feet<br />shouldn’t be the hardest.</h2><p>Street names get you close. A picture helps you know you’re in the right place.</p></div><div className="feature-list">
       <article><span className="feature-icon"><Footprints size={24} /></span><div><h3>See your journey, step by step</h3><p>Find boarding points and arrival stops alongside your transit instructions.</p></div></article>
       <article><span className="feature-icon"><Compass size={24} /></span><div><h3>The right stop. The right direction.</h3><p>Browse by stop and check the destination before heading to the curb.</p></div></article>
