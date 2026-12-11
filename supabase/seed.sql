@@ -1,0 +1,10 @@
+-- Curated Route 94 timing points verified against official feeds on 2026-12-10.
+-- Sequences are curated relative order, not GTFS stop_sequence.
+insert into public.stops(id,agency,source_stop_id,name,latitude,longitude,locality,verified) values ('94000000-0000-4000-8000-000000027136','SEPTA','27136','Bethlehem Pk & Station Av',40.136498,-75.213278,'Fort Washington',true) on conflict(id) do nothing;
+insert into public.route_stops(route_id,stop_id,direction_id,headsign,direction_label,sequence) values ('94','94000000-0000-4000-8000-000000027136','1','Chestnut Hill','Toward Chestnut Hill',1) on conflict do nothing;
+insert into public.stops(id,agency,source_stop_id,name,latitude,longitude,locality,verified) values ('94000000-0000-4000-8000-000000001630','SEPTA','1630','Bethlehem Pk & Springfield Av - MBFS',40.110553,-75.214174,'Flourtown',true) on conflict(id) do nothing;
+insert into public.route_stops(route_id,stop_id,direction_id,headsign,direction_label,sequence) values ('94','94000000-0000-4000-8000-000000001630','1','Chestnut Hill','Toward Chestnut Hill',2) on conflict do nothing;
+insert into public.stops(id,agency,source_stop_id,name,latitude,longitude,locality,verified) values ('94000000-0000-4000-8000-000000021222','SEPTA','21222','Chestnut Hill Loop',40.077715,-75.208298,'Chestnut Hill',true) on conflict(id) do nothing;
+insert into public.route_stops(route_id,stop_id,direction_id,headsign,direction_label,sequence) values ('94','94000000-0000-4000-8000-000000021222','1','Chestnut Hill','Chestnut Hill arrival / terminus',3) on conflict do nothing;
+insert into public.stops(id,agency,source_stop_id,name,latitude,longitude,locality,verified) values ('94000000-0000-4000-8000-000000027016','SEPTA','27016','Bethlehem Pk & Station Av',40.136355,-75.213101,'Fort Washington',true) on conflict(id) do nothing;
+insert into public.route_stops(route_id,stop_id,direction_id,headsign,direction_label,sequence) values ('94','94000000-0000-4000-8000-000000027016','0','Montgomery Mall','Toward Montgomery Mall (opposite direction)',4) on conflict do nothing;

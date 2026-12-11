@@ -1,0 +1,12 @@
+import Link from 'next/link';
+export default function About() {
+  return <div className="page-shell prose-page"><span className="eyebrow">ABOUT PICTOGUIDE</span><h1 className="page-title">A little clarity, shared.</h1>
+    <p className="page-description">PictoGuide is a hackathon prototype for pairing transit directions with community-contributed stop photos. Our first corridor is SEPTA Route 94, from Fort Washington toward Chestnut Hill.</p>
+    <h2>Demo and live services</h2><p>Demo journeys are hand-authored examples, not live schedules. Illustrations are labeled and do not depict actual stops. When Google directions are available, they are identified separately. Check current SEPTA information before traveling.</p>
+    <h2>Photos and privacy</h2><p>Without a connected Supabase project, contributions stay in this browser and are not shared with other riders. In connected mode, photos, captions, public display names, and upload timestamps are stored in Supabase and may be visible to other visitors. Do not upload sensitive personal information or photos you do not have permission to share.</p>
+    <p>You can remove your own contributions from the stop page. Demo data can also be removed by clearing this site’s browser storage. Public display names identify contributions; they do not imply that PictoGuide has verified a person’s identity.</p>
+    <h2>Directions and third-party services</h2><p>Requesting a live journey sends your chosen origin and destination to Google Maps Platform. Use of Google Maps features is subject to the <a href="https://maps.google.com/help/terms_maps/">Google Maps/Google Earth Additional Terms of Service</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. PictoGuide does not persist Google directions in its database.</p>
+    <h2>Prototype terms</h2><p>PictoGuide is provided as a prototype without a guarantee of accuracy or availability. Community photos can be outdated. Follow posted signs and official service information. Upload only content you have the right to share; by uploading, you allow PictoGuide to display it with your chosen attribution. PictoGuide is not affiliated with SEPTA or Google.</p>
+    <p>Questions or removal requests can be raised through the <a href="https://github.com/willdahl/picto-guide/issues">project issue tracker</a>. Do not include private information in public issues.</p><Link className="button secondary" href="/stops">Explore the stops</Link>
+  </div>;
+}
