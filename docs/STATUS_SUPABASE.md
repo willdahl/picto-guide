@@ -1,29 +1,25 @@
 # Supabase integration status
 
-Checked 2026-12-10. Live integration remains blocked on project access/selection.
+Verified live on 2026-12-10 against the configured PictoGuide project.
 
-## Verified locally
+## Completed
 
-- Read the existing migration, seed, adapter and setup instructions. The app uses supabase-js HTTPS APIs, not a direct PostgreSQL connection.
-- `node --import tsx --test src/lib/data/*.test.ts`: 5/5 pass, including captured official SEPTA evidence consistency and IndexedDB lifecycle/ownership. These tests do not verify deployed Supabase policies.
-- No populated Supabase URL, publishable/legacy anon key, management token or DATABASE_URL found in the checked local environment. Only presence was reported; no credentials printed and `.env.local` was not modified.
-- Supabase CLI, psql and Docker were not found on PATH. A Supabase connector is available in the plugin directory but is not installed. No configured project has been selected.
-- No Transitland requests made, no shared UI/package changes, no dev-server restart.
+- Applied `supabase/migrations/202612100001_pictoguide.sql` and `supabase/seed.sql` in one transaction after confirming the public schema had no tables.
+- Created the database tables, security-invoker views, row-level policies, and private `stop-photos` bucket with file limits.
+- Enabled anonymous contributor sign-in through the Management API.
+- Verified all four seeded stops are readable using the public app key.
+- Created two temporary contributor identities and verified photo upload, public metadata, uploader identity/time, signed image download, owner editing and removal.
+- Verified the second contributor cannot edit the first contributor’s photo, delete their stored file, or insert a photo under their storage path.
+- Removed the temporary verification image, metadata, profiles and Auth users after testing.
 
-## Local development and Vercel handoff
+The Management API token is stored only in ignored `.env.local`, with owner-only file permissions. It is not needed by the browser or deployed app. No Transitland calls were made.
 
-Both environments use `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Local values belong in ignored `.env.local`, preserving unrelated entries. Vercel values belong in project environment settings for the intended deployment environments. Restart local dev only with the preview coordinator; rebuild/redeploy Vercel after setting public variables.
+## Deployment requirements
 
-The current API client requires no downloaded database SSL certificate. HTTPS handles transport for Auth, database API and Storage. A database root certificate instead applies to direct PostgreSQL tooling or a Dreambase database connection, together with its host/user/password and TLS verification configuration. The user's certificate source and Dreambase connection details remain unconfirmed.
+The app uses `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Local configuration is present. Vercel must use the same values and be rebuilt after public environment changes; Vercel deployment verification remains separate.
 
-Using the same Supabase project locally and on Vercel shares database records and photo objects. Anonymous browser sessions remain separate across origins; a local contributor does not automatically own the same photos from the hosted app. Database password/service-role/secret keys must never use NEXT_PUBLIC names.
+Anonymous identities are browser-specific. The local and hosted app share data when pointed at this project, but do not automatically share contributor ownership sessions.
 
-## Not yet verified against a project
+## Remaining verification
 
-- Migration and verified SEPTA seed applied.
-- Private stop-photos bucket, ownership policies and grants deployed.
-- Anonymous Auth enabled.
-- Live upload/list/edit/remove, signed URLs and two-contributor authorization.
-- Dreambase connection and photo_coverage query.
-
-Next required input: connect the Supabase plugin and identify the intended existing project, or provide its dashboard link and an authorized access path. The SSL certificate alone supplies neither project API credentials nor database authentication. Do not create paid resources without authorization.
+Dreambase connection and hosted Vercel end-to-end UI verification are separate from the completed live Supabase API checks.
