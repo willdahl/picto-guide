@@ -6,7 +6,7 @@ export default function Home() {
     <section className="hero page-shell">
       <div className="hero-copy">
         <div className="eyebrow"><span className="route-pill">94</span> YOUR NEXT STOP, A LITTLE CLEARER</div>
-        <h1>Don’t just find<br />your stop.<br /><span>Recognize it.</span></h1>
+        <h1><span><strong>SEE</strong></span> where<br />you are going</h1>
         <p>Real photos. Familiar landmarks. Transit directions that show you what to look for, so you can get there with a little more confidence.</p>
         <div className="hero-actions"><Link className="button" href="/journey"><Route size={19} />Try a visual journey</Link><Link className="button secondary" href="/stops"><Camera size={19} />Add a stop photo</Link></div>
         <div className="hero-footnote"><MapPin size={15} />Fort Washington to Chestnut Hill · SEPTA Route 94</div>

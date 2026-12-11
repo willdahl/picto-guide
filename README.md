@@ -1,6 +1,6 @@
 # PictoGuide
 
-Know what your stop looks like before you get there.
+**SEE** where you are going
 
 PictoGuide augments transit directions with community-contributed photos of the actual boarding points, stops, and landmarks. Built for a 90-minute Dreambase and Supabase hackathon.
 
@@ -42,6 +42,10 @@ Copy `.env.example` to `.env.local` and fill in the relevant values, then restar
 - **Dreambase:** Connect the Supabase project, then use the `photo_coverage` view for stops with no real photos and latest upload dates. Dreambase connection is not required to run the app.
 
 Live Google matching is intentionally conservative: agency, route, headsign, stop name, and coordinates must agree with verified SEPTA data. Unmatched stops show an empty state rather than the wrong photo. Actual provider name/headsign variants still require verification with a live response.
+
+## Hosting
+
+Vercel is the deployment target. See [Vercel setup](docs/VERCEL.md) for project settings and environment variables. The Transitland integration is a separate workstream; its key stays server-only and live calls remain off until quota controls are ready.
 
 ## Checks
 
