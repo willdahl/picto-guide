@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test src/lib/data/*.test.ts src/lib/routing/*.test.ts"
+    "test": "node --import tsx --test src/lib/data/*.test.ts src/lib/routing/*.test.ts src/lib/transitland/*.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.120.0",

@@ -8,6 +8,7 @@ import { getRepository } from '@/lib/data/repository';
 import { CURATED_PLACES } from '@/lib/routing/places';
 import { compatiblePhotos } from '@/lib/routing/matching';
 import styles from './journey.module.css';
+import { hasStopExample, StopExampleGuide } from '@/components/stops/StopExampleGuide';
 
 function StopPhotos({ location, route, headsign }: { location?: JourneyLocation; route?: string; headsign?: string }) {
   const [photos, setPhotos] = useState<Photo[]>([]);
@@ -31,14 +32,16 @@ function StopPhotos({ location, route, headsign }: { location?: JourneyLocation;
   const confirmed = location?.matchStatus === 'confirmed' && !!location.matchedStopId;
   const visiblePhotos = confirmed ? compatiblePhotos(photos, location!.matchedStopId!, route, headsign) : [];
   const visibleStatus = confirmed ? status : 'ready';
+  const showExample = confirmed && hasStopExample(location?.matchedStopId, route, headsign);
   return <section className={styles.photos} aria-label="Community stop photos">
     <div className={styles.photoHeading}><span><Camera size={15} aria-hidden="true" /> Community stop photos</span>{location?.matchedStopId && <button type="button" className={styles.refresh} onClick={() => setRefresh(v => v + 1)} aria-label="Refresh stop photos"><RefreshCw size={15} /></button>}</div>
-    {visibleStatus === 'loading' ? <p className={styles.empty} role="status">Loading stop photos…</p> : visibleStatus === 'error' ? <p className={styles.empty} role="alert">Photos could not be loaded. Use refresh to try again.</p> : visiblePhotos.length ? <div className={styles.photoGrid}>{visiblePhotos.map(photo => <figure key={photo.id} className={styles.photo}>
+    {showExample && <StopExampleGuide stopId={location?.matchedStopId} />}
+    {visibleStatus === 'loading' ? <p className={styles.empty} role="status">Loading stop photos…</p> : visibleStatus === 'error' ? <p className={styles.empty} role="alert">{showExample ? 'Additional community photos could not be loaded. The example guide above is available.' : 'Photo guidance unavailable here: community photos could not be loaded. Use refresh to try again.'}</p> : visiblePhotos.length ? <div className={styles.photoGrid}>{visiblePhotos.map(photo => <figure key={photo.id} className={styles.photo}>
       {/* Repository URLs may be browser-local blob/data images or Supabase storage URLs. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={photo.url} alt={photo.caption || `${photo.category.replaceAll('_', ' ')} at ${location?.name}`} loading="lazy" />
       <figcaption><span className={styles.photoTag}>{photo.isPlaceholder ? 'Placeholder illustration' : photo.category.replaceAll('_', ' ')}</span><strong>{photo.caption || 'A view of this stop'}</strong><span>By {photo.contributorName} · Uploaded {new Date(photo.uploadedAt).toLocaleDateString()}</span>{photo.capturedAt && <span>Captured {new Date(photo.capturedAt).toLocaleDateString()}</span>}</figcaption>
-    </figure>)}</div> : <div className={styles.empty}><Camera size={25} aria-hidden="true" /><p>{location?.matchStatus === 'confirmed' ? 'A familiar view starts with one photo.' : location?.matchStatus === 'ambiguous' ? 'More than one stop could match. No photo has been guessed.' : 'This directional stop has not been confidently matched.'}</p><span>{location?.matchStatus === 'confirmed' ? 'No compatible community photos yet.' : 'Check the stop name and destination sign in person.'}</span></div>}
+    </figure>)}</div> : showExample ? null : <div className={styles.empty}><Camera size={25} aria-hidden="true" /><p>{location?.matchStatus === 'confirmed' ? 'A familiar view starts with one photo.' : location?.matchStatus === 'ambiguous' ? 'More than one stop could match. No photo has been guessed.' : 'This directional stop has not been confidently matched.'}</p><span>{location?.matchStatus === 'confirmed' ? 'No compatible community photos yet.' : 'Check the stop name and destination sign in person.'}</span></div>}
     {location?.matchStatus === 'confirmed' && location.matchedStopId && <Link className={styles.contribute} href={`/stops/${location.matchedStopId}`}>View stop & add a photo</Link>}
   </section>;
 }

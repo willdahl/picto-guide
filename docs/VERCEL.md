@@ -31,4 +31,14 @@ Keep demo mode the default. The dedicated Transitland workstream is verifying pr
 
 Preparation does not create a Vercel project or deploy the site. Account/team access is still required.
 
+## Initial demo deployment
+
+Import the public GitHub repository rather than uploading the shared local checkout. This avoids including another workstream's unfinished files or local environment files. Confirm the intended commit is pushed before importing or redeploying.
+
+For the first demo deployment, leave service environment variables unset, including both public Supabase values and all provider keys/live flags. Check for inherited team environment values before building. Use the free/default scope and the generated `vercel.app` domain; no paid plan or custom domain is required by this app.
+
+Once Vercel reports a successful deployment, verify `/`, `/stops`, a stop detail linked from the stop browser, `/journey`, and `/about`. Check that the storage notice says browser-local demo and that **Explore demo journey** displays a hand-authored demo. Test upload and refresh using a non-sensitive sample image. Do not invoke live directions or Transitland health checks as part of deployment verification.
+
+Record the actual project, commit, deployment URL, environment mode, and verified routes in `docs/STATUS_VERCEL.md`. If service credentials are added later, redeploy and perform the relevant backend checks before describing shared contributions as verified.
+
 References: https://vercel.com/docs/frameworks/full-stack/nextjs and https://vercel.com/docs/environment-variables

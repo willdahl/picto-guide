@@ -1,0 +1,13 @@
+.guide { display: grid; gap: 20px; margin: 18px 0; min-width: 0; }
+.guide figure { margin: 0; }
+.photo { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; background: var(--surface); border-radius: 14px; }
+.guide figcaption { padding: 12px 0; }
+.guide figcaption strong { display: block; font-size: 18px; }
+.guide p { margin: 7px 0 0; line-height: 1.6; }
+.issues { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: var(--surface); }
+.issues h3 { margin: 0 0 14px; font-size: 22px; }
+.issues h4 { margin: 0; font-size: 17px; }
+.issues video { display: block; width: 100%; height: auto; margin-top: 16px; border-radius: 10px; }
+.issues details { margin-top: 12px; }
+.issues summary { cursor: pointer; }
+.credit { color: var(--muted); font-size: 12px; }
