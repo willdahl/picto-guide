@@ -9,7 +9,7 @@ export const categories: Record<PhotoCategory, string> = {
 export function StorageNotice({ mode }: { mode: 'demo' | 'supabase' }) {
   return <div className={styles.storageNotice}><Monitor size={17} aria-hidden="true" /><span>{mode === 'demo'
     ? 'Browser-local demo · Your photos and contributor profile stay in this browser. They are not shared publicly.'
-    : 'Connected to Supabase · Contributions are stored online and visible to other riders.'}</span></div>;
+    : 'Shared photo library · Successfully uploaded contributions are visible to other riders.'}</span></div>;
 }
 
 export function StopArtwork({ compact = false }: { compact?: boolean }) {
@@ -21,7 +21,10 @@ export function StopArtwork({ compact = false }: { compact?: boolean }) {
 }
 
 export function errorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : 'Something went wrong. Please try again.';
+  if (typeof error === 'object' && error !== null && 'code' in error && error.code === 'PGRST205') {
+    return 'The shared photo library is not ready yet. Database setup is incomplete; community photos and uploads are temporarily unavailable.';
+  }
+  return error instanceof Error ? error.message : 'Could not load the shared photo library. Please try again.';
 }
 
 export function displayDate(value: string) {
