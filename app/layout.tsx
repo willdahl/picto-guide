@@ -13,7 +13,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return <html lang="en" data-scroll-behavior="smooth"><body>
     <a href="#main" className="skip-link">Skip to content</a>
     <header className="site-header"><div className="header-inner">
-      <Link href="/" className="brand" aria-label="PictoGuide home"><span className="brand-symbol"><Aperture size={24} strokeWidth={2.2} /></span>Picto<span className="brand-light">Guide</span><span className="beta-label">FIELD NOTES</span></Link>
+      <Link href="/" className="brand" aria-label="PictoGuide home"><span className="brand-symbol"><Aperture size={24} strokeWidth={2.2} /></span>Picto<span className="brand-light">Guide</span></Link>
       <Navigation />
     </div></header>
     <main id="main">{children}</main>
